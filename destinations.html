@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destinations – Misamis Oriental Tourism</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="Styles/style.css" />
+    <link rel="stylesheet" href="Styles/destinations.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2"
+          href="index.html"
+        >
+          <img
+            src="Images/misorseal.png"
+            alt="Misamis Oriental Seal"
+            class="navbar-seal"
+          />
+          MisOrTourism
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active-page" href="destinations.html"
+                >Destinations</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="festivals.html">Festivals</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="food.html">Food</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tips.html">Travel Tips</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="inquire.html">Inquire</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-hero">
+      <div>
+        <h1>Tourist Destinations</h1>
+        <p>Discover the best spots across Misamis Oriental</p>
+      </div>
+    </div>
+
+    <section style="padding: 80px 0">
+      <div class="container">
+        <div class="text-center">
+          <div class="accent-line"></div>
+          <h2 class="section-title">Explore the Province</h2>
+          <p class="section-subtitle">
+            Search and find your perfect destination
+          </p>
+        </div>
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍  Search by name, city, or category..."
+            oninput="filterDestinations()"
+          />
+        </div>
+        <div class="filter-btns">
+          <button class="filter-btn active" onclick="setFilter('All', this)">
+            All
+          </button>
+          <button class="filter-btn" onclick="setFilter('Beach', this)">
+            🏖 Beach
+          </button>
+          <button class="filter-btn" onclick="setFilter('Mountain', this)">
+            ⛰ Mountain
+          </button>
+          <button class="filter-btn" onclick="setFilter('Waterfall', this)">
+            💧 Waterfall
+          </button>
+          <button
+            class="filter-btn"
+            onclick="setFilter('Historical Site', this)"
+          >
+            🏛 Historical
+          </button>
+          <button class="filter-btn" onclick="setFilter('Island', this)">
+            🏝 Island
+          </button>
+          <button class="filter-btn" onclick="setFilter('Adventure', this)">
+            🧗 Adventure
+          </button>
+          <button
+            class="filter-btn"
+            onclick="setFilter('Food Destination', this)"
+          >
+            🍜 Food
+          </button>
+        </div>
+        <div class="row" id="destContainer"></div>
+        <p id="no-results">No destinations found. Try a different search.</p>
+      </div>
+    </section>
+
+    <div class="modal fade" id="destModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Destination Details</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <img id="modalImg" src="" alt="" class="modal-img" />
+          <div class="modal-body">
+            <span class="modal-tag" id="modalCategory"></span>
+            <p
+              id="modalDesc"
+              style="color: #445; font-size: 0.92rem; margin-bottom: 16px"
+            ></p>
+            <div class="modal-info-row">
+              <div class="modal-info-item">
+                <div class="label">📍 Location</div>
+                <div class="value" id="modalLocation"></div>
+              </div>
+              <div class="modal-info-item">
+                <div class="label">🎟 Entrance Fee</div>
+                <div class="value" id="modalFee"></div>
+              </div>
+              <div class="modal-info-item">
+                <div class="label">🕐 Opening Hours</div>
+                <div class="value" id="modalHours"></div>
+              </div>
+              <div class="modal-info-item">
+                <div class="label">☀️ Best Time</div>
+                <div class="value" id="modalBestTime"></div>
+              </div>
+            </div>
+            <h6 style="color: var(--navy); margin-bottom: 8px">Activities</h6>
+            <p id="modalActivities" style="font-size: 0.88rem; color: #556"></p>
+            <h6
+              style="color: var(--navy); margin-bottom: 8px; margin-top: 12px"
+            >
+              Travel Tips
+            </h6>
+            <p id="modalTips" style="font-size: 0.88rem; color: #556"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        <strong>Misamis Oriental Tourism</strong> &copy; 2026 &nbsp;|&nbsp;
+        Explore. Discover. Experience.
+      </p>
+      <p class="mt-1" style="font-size: 0.78rem">Made by: Noel Ken B. Acosta</p>
+    </footer>
+    <button
+      id="scrollTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      <i class="fas fa-chevron-up"></i>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const destinations = [
+        {
+          name: "Macahambus Cave & Gorge",
+          city: "Cagayan de Oro City",
+          category: "Historical Site",
+          image: "Images/macahambus.png",
+          description:
+            "A significant historical site where Filipino forces made their last stand against American forces in 1900. The gorge offers breathtaking views and adventure trails.",
+          fullDesc:
+            "Macahambus Cave and Gorge is one of the most notable historical and natural landmarks in Cagayan de Oro City. During the Philippine-American War in 1900, Filipino resistance fighters used this cave system to hold off American troops. Today, it is a protected natural park with scenic overlooks, caves to explore, and rappelling activities.",
+          fee: "Free",
+          hours: "7:00 AM – 4:00 PM",
+          bestTime: "December – April",
+          activities: "Caving, historical tour, and nature photography",
+          tips: "Wear comfortable shoes with good grip. Bring a flashlight for the cave. Go early to avoid afternoon crowds.",
+        },
+        {
+          name: "Isidro Beach",
+          city: "Initao, Misamis Oriental",
+          category: "Beach",
+          image: "Images/isidrobeach.png",
+          description:
+            "One of the most popular white sand beaches in Initao. Known for clear water, cottages, and relaxing vibes.",
+          fullDesc:
+            "Isidro Beach is a seaside resort and recreation area located in Tubigan, Initao, Misamis Oriental, Philippines. It offers a relaxed coastal experience on Calamcam White Beach, featuring fine white sand, clear waters, and a tranquil rural setting that attracts both locals and travelers seeking a quiet beach escape.",
+          fee: "₱100-₱150/person",
+          hours: "9:00 AM – 5:00 PM",
+          bestTime: "March – May",
+          activities: "Snorkeling, diving, swimming, beachcombing, photography",
+          tips: "Do not step on corals. Bring biodegradable sunscreen. High tide offers better underwater visibility.",
+        },
+        {
+          name: "Mt. Balatukan",
+          city: "Balingasag, Misamis Oriental",
+          category: "Mountain",
+          image: "Images/balatukan.png",
+          description:
+            "One of Northern Mindanao's most prominent peaks, offering lush rainforest trails, diverse flora and fauna, and sweeping panoramic views from the summit.",
+          fullDesc:
+            "Mount Balatukan stands at approximately 2,450 meters above sea level and is one of the most challenging yet rewarding trekking destinations in Mindanao. The trail passes through mossy forests and open ridges. At the summit, trekkers are rewarded with stunning views of surrounding mountains and coastlines.",
+          fee: "₱200/person (guide required)",
+          hours: "24/7 (overnight trek recommended)",
+          bestTime: "November – February",
+          activities: "Trekking, bird watching, camping, nature photography",
+          tips: "Hire a local guide. Bring rain gear regardless of season. Physical fitness is required for this hike.",
+        },
+        {
+          name: "Sagpulon Falls",
+          city: "San Isidro, Jasaan",
+          category: "Waterfall",
+          image: "Images/sagpulonfalls.png",
+          description:
+            "Sagpulon Falls is a peaceful natural waterfall in Jasaan, Misamis Oriental, known for its cool clear waters, lush greenery, and relaxing atmosphere perfect for nature lovers and day trips.",
+          fullDesc:
+            "Sagpulon Falls is one of the hidden natural attractions in Misamis Oriental. Surrounded by forest and rock formations, the falls feature refreshing natural pools ideal for swimming and relaxation. Its calm environment makes it popular among locals seeking a quiet escape from the city. The area is best visited during good weather when the water is clear and the trails are safer.",
+          fee: "₱20–₱50/person",
+          hours: "7:00 AM – 5:00 PM",
+          bestTime: "November - May",
+          activities:
+            "Swimming, picnicking, Nature photography, Relaxation and sightseeing",
+          tips: "Bring food and water since stalls are limited nearby. Keep the area clean and avoid leaving trash.",
+        },
+        {
+          name: "Tubajon Aqua Marine Park and Fish Sanctuary",
+          city: "Laguindingan, Misamis Oriental",
+          category: "Beach",
+          image: "Images/tubajon.png",
+          description:
+            "Tubajon Aquamarine Park and Fish Sanctuary is a relaxing eco-tourism destination in Laguindingan featuring mangrove forests, bamboo walkways, clear waters, and protected marine life perfect for nature trips and family outings.",
+          fullDesc:
+            "Tubajon Aquamarine Park is a 22-hectare marine protected area and fish sanctuary located in the municipality of Laguindingan. The park is known for its beautiful mangrove ecosystem, bamboo cottages, wooden walkways, and calm shallow waters. Visitors can enjoy swimming, kayaking, boating, and sightseeing while experiencing the peaceful coastal environment. It has become one of the popular eco-tourism attractions near Cagayan de Oro because of its accessibility and relaxing scenery.",
+          fee: "₱30/person",
+          hours: "7:00 AM – 5:00 PM",
+          bestTime: "November – May",
+          activities:
+            "Mangrove sightseeing, Picnics and family outings, Bamboo walkway exploration, swimming",
+          tips: "Arrive early for calmer seas. Avoid littering to help protect the marine sanctuary. Respect local marine regulations.",
+        },
+        {
+          name: "Sicolon Cove Resort",
+          city: "Laguindingan, Misamis Oriental",
+          category: "Beach",
+          image: "Images/sicoloncove.png",
+          description:
+            "Sicolon Cove Resort is a serene beach destination in Laguindingan, offering pristine waters, lush greenery, and a peaceful atmosphere ideal for relaxation and water activities.",
+          fullDesc:
+            "Sicolon Cove Resort is a tranquil beach resort located in the municipality of Laguindingan. The resort features crystal-clear waters, soft sandy beaches, and a peaceful environment perfect for unwinding. Guests can enjoy various water sports, beachfront dining, and scenic views of the surrounding landscape.",
+          fee: "Free",
+          hours: "6:00 AM – 6:00 PM",
+          bestTime: "November – May",
+          activities:
+            "Swimming, Beach relaxation, Family gatherings, photography",
+          tips: "Book cottages in advance, especially during weekends and holidays. Bring sunscreen and drinking water for daytime visits.",
+        },
+        {
+          name: "CDO Whitewater Rafting",
+          city: "Cagayan de Oro City",
+          category: "Adventure",
+          image: "Images/whitewaterrafting.png",
+          description:
+            "CDO is the Whitewater Capital of the Philippines! Ride the thrilling Class III–IV rapids of the Cagayan de Oro River for an adrenaline-pumping experience.",
+          fullDesc:
+            "Cagayan de Oro is world-famous for its whitewater rafting along the Cagayan de Oro River. The 8–14 kilometer route features exciting Class III and IV rapids, calm stretches for swimming, and stunning riverbank scenery. Several accredited operators offer guided tours with full safety equipment included.",
+          fee: "₱700 – ₱1,200/person",
+          hours: "7:00 AM – 1:00 PM",
+          bestTime: "November – May",
+          activities: "Whitewater rafting, swimming, river kayaking",
+          tips: "Book with accredited operators. Life vests and helmets are mandatory. Non-swimmers are welcome with guides.",
+        },
+        {
+          name: "CDO Night Market",
+          city: "Cagayan de Oro City, Misamis Oriental",
+          category: "Food Destination",
+          image: "Images/cdonightmarket.png",
+          description:
+            "CDO's famous night market is a food lover's paradise — grilled meats, local street food, fresh seafood, and regional delicacies all under one vibrant strip.",
+          fullDesc:
+            "The CDO Night Market comes alive after sunset, offering a huge variety of affordable street food and local cuisine. Vendors grill isaw, pork belly, siomai, and fresh fish while locals and tourists mingle in a festive atmosphere. It's the best place to experience CDO's vibrant food culture firsthand.",
+          fee: "Free entry",
+          hours: "5:00 PM – 12:00 AM",
+          bestTime: "7:00 PM – 9:30 PM",
+          activities:
+            "Food tasting, street food tour, cultural immersion, shopping",
+          tips: "Come hungry. Bring small bills for street vendors. Keep an eye on your belongings in crowds.",
+        },
+        {
+          name: "Tiklas Falls",
+          city: "Barangay Lawit, Gingoog City",
+          category: "Waterfall",
+          image: "Images/tiklasfalls.png",
+          description:
+            "Tiklas Falls is a hidden natural waterfall in Cagayan de Oro known for its refreshing cold waters, lush forest surroundings, and peaceful trekking experience—perfect for nature lovers and adventure seekers.",
+          fullDesc:
+            "Tiklas Falls is a relatively less commercialized eco-tourism spot in Cagayan de Oro City. It is surrounded by dense greenery, rivers, and natural rock formations, making it a great escape from the busy city life. Visitors usually reach the falls through a short trek or habal-habal (motorbike) ride followed by a walk through forest trails.",
+          fee: "₱20 – ₱50/person + guide fee",
+          hours: "Open daily (no strict official schedule)",
+          bestTime: "November – May",
+          activities:
+            "Swimming in natural pools, Relaxation in a quiet natural setting, nature photography, picnicking",
+          tips: "Hiring a local guide is strongly recommended. Wear waterproof sandals or trekking shoes.",
+        },
+        {
+          name: "Camiguin Ferry via Balingoan",
+          city: "Balingoan, Misamis Oriental",
+          category: "Island",
+          image: "Images/camiguinferry.png",
+          description:
+            "The gateway to the Island of Fire — Camiguin. Take a 45-minute ferry from Balingoan Port to explore one of the Philippines' most beautiful islands.",
+          fullDesc:
+            "Balingoan is the main jumping-off point to the beautiful island of Camiguin. The ferry ride is itself a scenic journey through the Mindanao Sea. Camiguin is famous for its sunken cemetery, white island sandbar, waterfalls, and the majestic Hibok-Hibok volcano.",
+          fee: "Passenger fare: around ₱250 – ₱360 (one-way, regular adult)",
+          hours: "Ferries from 5:00 AM – 6:00 PM",
+          bestTime: "November – May",
+          activities:
+            "Island hopping, snorkeling, diving, trekking, cultural tour",
+          tips: "Book your ferry early during peak season. Bring enough cash as ATMs on Camiguin are limited.",
+        },
+        {
+          name: "Coral Beach Resort",
+          city: "Misamis Oriental, Philippines",
+          category: "Beach",
+          image: "Images/coralbeach.png",
+          description:
+            "Coral Beach Resort is a relaxing beachfront getaway in Misamis Oriental known for its calm waters, scenic sunset views, and peaceful coastal atmosphere—ideal for swimming, bonding, and weekend relaxation near Cagayan de Oro.",
+          fullDesc:
+            "Coral Beach Resort (and similarly named resorts in the Misamis Oriental coastal stretch) is a seaside destination offering a quiet escape from city life. It is typically located along the western coastline of Misamis Oriental, where visitors can enjoy natural beaches, ocean views, and laid-back resort amenities.",
+          fee: "₱50 – ₱150/person (resort varies)",
+          hours: "6:00 AM – 6:00 PM",
+          bestTime: "November – May",
+          activities:
+            "Swimming, beach relaxation, Sunset watching, family picnics",
+          tips: "Book cottages in advance for weekends. Avoid swimming during heavy rains.",
+        },
+        {
+          name: "Mapawa Nature Park",
+          city: "Cagayan de Oro City",
+          category: "Adventure",
+          image: "Images/mapawanaturepark.png",
+          description:
+            "Mapawa Nature Park is a vast eco-adventure park in Cagayan de Oro known for its waterfalls, forest trails, zipline adventures, and river trekking—perfect for both relaxation and adrenaline-filled activities.",
+          fullDesc:
+            "The park is famous for its lush rainforest, multiple waterfalls, natural spring pools, and scenic canyon landscapes. Visitors can explore guided trekking routes that lead to waterfalls, experience river crossings, or simply enjoy the peaceful forest environment.",
+          fee: "₱50 – ₱1,300+ (varies by activity)",
+          hours: "7:00 AM – 5:00 PM",
+          bestTime: "November – May",
+          activities:
+            "Waterfall trekking (multi-stop river trek), zip-lining, Horseback riding, Nature photography and hiking",
+          tips: "Wear trekking shoes or sandals with good grip. Best for groups (many activities are package-based).",
+        },
+      ];
+
+      let activeFilter = "All",
+        activeSearch = "";
+
+      function renderDestinations() {
+        const container = document.getElementById("destContainer");
+        const noRes = document.getElementById("no-results");
+        container.innerHTML = "";
+        const s = activeSearch.toLowerCase();
+        const filtered = destinations.filter((d) => {
+          const mf = activeFilter === "All" || d.category === activeFilter;
+          const ms =
+            !s ||
+            d.name.toLowerCase().includes(s) ||
+            d.city.toLowerCase().includes(s) ||
+            d.category.toLowerCase().includes(s);
+          return mf && ms;
+        });
+        noRes.style.display = filtered.length === 0 ? "block" : "none";
+        filtered.forEach((d) => {
+          const col = document.createElement("div");
+          col.className = "col-md-6 col-lg-4";
+          col.innerHTML = `
+      <div class="dest-card">
+        <img src="${d.image}" alt="${d.name}" loading="lazy"/>
+        <div class="dest-body">
+          <span class="dest-badge">${d.category}</span>
+          <h5>${d.name}</h5>
+          <div class="location"><i class="fas fa-map-marker-alt me-1"></i>${d.city}</div>
+          <p>${d.description}</p>
+          <div class="dest-meta">${d.fee ? `<span><i class="fas fa-ticket-alt me-1"></i>${d.fee}</span> &nbsp;` : ""} ${d.hours ? `<span><i class="fas fa-clock me-1"></i>${d.hours}</span>` : ""}</div>
+          <button class="btn-view" onclick="openModal(${destinations.indexOf(d)})">View Details</button>
+        </div>
+      </div>`;
+          container.appendChild(col);
+        });
+      }
+
+      function setFilter(cat, btn) {
+        activeFilter = cat;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDestinations();
+      }
+
+      function filterDestinations() {
+        activeSearch = document.getElementById("searchInput").value;
+        renderDestinations();
+      }
+
+      function openModal(idx) {
+        const d = destinations[idx];
+        document.getElementById("modalTitle").textContent = d.name;
+        document.getElementById("modalImg").src = d.image;
+        document.getElementById("modalCategory").textContent = d.category;
+        document.getElementById("modalDesc").textContent = d.fullDesc;
+        document.getElementById("modalLocation").textContent = d.city;
+        document.getElementById("modalFee").textContent = d.fee || "Free";
+        document.getElementById("modalHours").textContent = d.hours || "Varies";
+        document.getElementById("modalBestTime").textContent = d.bestTime;
+        document.getElementById("modalActivities").textContent = d.activities;
+        document.getElementById("modalTips").textContent = d.tips;
+        new bootstrap.Modal(document.getElementById("destModal")).show();
+      }
+
+      renderDestinations();
+      window.addEventListener("scroll", () => {
+        document.getElementById("scrollTop").style.display =
+          window.scrollY > 400 ? "block" : "none";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Gallery – Misamis Oriental Tourism</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="Styles/style.css" />
+    <link rel="stylesheet" href="Styles/gallery.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2"
+          href="index.html"
+        >
+          <img
+            src="Images/misorseal.png"
+            alt="Misamis Oriental Seal"
+            class="navbar-seal"
+          />
+          MisOrTourism
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="destinations.html">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="festivals.html">Festivals</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="food.html">Food</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active-page" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tips.html">Travel Tips</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="inquire.html">Inquire</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-hero">
+      <div style="position: relative; z-index: 2">
+        <h1>Photo Gallery</h1>
+        <p>
+          A glimpse of Misamis Oriental's beauty — click any photo to enlarge
+        </p>
+      </div>
+    </div>
+
+    <section style="padding: 90px 0 100px; background: white">
+      <div class="container">
+        <div class="text-center">
+          <div class="accent-line"></div>
+          <h2 class="section-title">Explore Through Photos</h2>
+          <p class="section-subtitle">
+            From coastlines to mountains — every corner tells a story
+          </p>
+        </div>
+
+        <div class="filter-btns" id="filterBtns">
+          <button class="filter-btn active" onclick="setFilter('All', this)">
+            All
+          </button>
+          <button class="filter-btn" onclick="setFilter('Nature', this)">
+            🌿 Nature
+          </button>
+          <button class="filter-btn" onclick="setFilter('Beach', this)">
+            🏖 Beach
+          </button>
+          <button class="filter-btn" onclick="setFilter('Adventure', this)">
+            🧗 Adventure
+          </button>
+          <button class="filter-btn" onclick="setFilter('Culture', this)">
+            🎭 Culture
+          </button>
+          <button class="filter-btn" onclick="setFilter('Food', this)">
+            🍜 Food
+          </button>
+          <button class="filter-btn" onclick="setFilter('City', this)">
+            🏙 City
+          </button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <div id="lightbox">
+      <div class="lb-counter" id="lbCounter"></div>
+      <button class="lb-close" onclick="closeLightbox()">
+        <i class="fas fa-times"></i>
+      </button>
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-nav">
+        <button onclick="lbNav(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button onclick="lbNav(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        <strong>Misamis Oriental Tourism</strong> &copy; 2026 &nbsp;|&nbsp;
+        Explore. Discover. Experience.
+      </p>
+      <p class="mt-1" style="font-size: 0.78rem">Made by: Noel Ken B. Acosta</p>
+    </footer>
+
+    <button
+      id="scrollTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const galleryData = [
+        {
+          file: "whitewaterrafting.png",
+          caption: "CDO Whitewater Rafting",
+          category: "Adventure",
+          h: 180,
+        },
+        {
+          file: "isidrobeach.png",
+          caption: "Isidro Beach",
+          category: "Beach",
+          h: 240,
+        },
+        {
+          file: "balatukan.png",
+          caption: "Mt. Balatukan Trail",
+          category: "Nature",
+          h: 200,
+        },
+        {
+          file: "higalaayfestival.png",
+          caption: "Higalaay Festival",
+          category: "Culture",
+          h: 220,
+        },
+        {
+          file: "cdonightmarket.png",
+          caption: "CDO Night Market",
+          category: "City",
+          h: 260,
+        },
+        {
+          file: "macahambus.png",
+          caption: "Macahambus Gorge",
+          category: "Nature",
+          h: 190,
+        },
+        {
+          file: "tubajon.png",
+          caption: "Tubajon Aqua Marine Park and Fish Sanctuary",
+          category: "Beach",
+          h: 210,
+        },
+        {
+          file: "sicoloncove.png",
+          caption: "Sicolon Cove Resort",
+          category: "Beach",
+          h: 250,
+        },
+        {
+          file: "mapawanaturepark.png",
+          caption: "Mapawa Nature Park",
+          category: "Nature",
+          h: 180,
+        },
+        {
+          file: "coralbeach.png",
+          caption: "Coral Beach Resort",
+          category: "Beach",
+          h: 230,
+        },
+        {
+          file: "cucinahigala.png",
+          caption: "Cucina Higala",
+          category: "Food",
+          h: 200,
+        },
+        {
+          file: "moogbeach.png",
+          caption: "Birhen Milagrosa Cliff, Moog Beach",
+          category: "Beach",
+          h: 240,
+        },
+        {
+          file: "kuyamisfestival.png",
+          caption: "Kuyamis Festival",
+          category: "Culture",
+          h: 220,
+        },
+        {
+          file: "tiklasfalls.png",
+          caption: "Waterfall Hike",
+          category: "Adventure",
+          h: 190,
+        },
+        {
+          file: "claveriaviewdeck.png",
+          caption: "Claveria View Deck",
+          category: "Adventure",
+          h: 260,
+        },
+        {
+          file: "sagpulonfalls.png",
+          caption: "Sagpulon Falls",
+          category: "Nature",
+          h: 210,
+        },
+        {
+          file: "opolbeach.png",
+          caption: "Opol Beach",
+          category: "Beach",
+          h: 180,
+        },
+        {
+          file: "fishermen.png",
+          caption: "Local Fishermen",
+          category: "Culture",
+          h: 240,
+        },
+        {
+          file: "coralreef.png",
+          caption: "Coral Reef Snorkeling",
+          category: "Adventure",
+          h: 200,
+        },
+        {
+          file: "edensolace.png",
+          caption: "Eden's Solace",
+          category: "Nature",
+          h: 230,
+        },
+        {
+          file: "cotanicofalls.png",
+          caption: "Cotanico Falls",
+          category: "Nature",
+          h: 250,
+        },
+        {
+          file: "capistranost.png",
+          caption: "Capistrano Street CDO",
+          category: "City",
+          h: 190,
+        },
+        {
+          file: "sinuglaw.png",
+          caption: "Sinuglaw",
+          category: "Food",
+          h: 220,
+        },
+        {
+          file: "macahambushillcave.png",
+          caption: "Macahambus Hill Cave",
+          category: "Nature",
+          h: 260,
+        },
+        {
+          file: "mangroves.png",
+          caption: "Mangrove Boardwalk",
+          category: "Nature",
+          h: 180,
+        },
+        {
+          file: "beachvolleyball.png",
+          caption: "Beach Volleyball",
+          category: "Beach",
+          h: 210,
+        },
+        {
+          file: "augustine.png",
+          caption: "Saint Augustine Metropolitan Cathedral",
+          category: "Culture",
+          h: 240,
+        },
+        {
+          file: "sakaysakay.png",
+          caption: "Sakay-Sakay Festival",
+          category: "Culture",
+          h: 200,
+        },
+        {
+          file: "trekking.png",
+          caption: "Trekking Highlands",
+          category: "Adventure",
+          h: 230,
+        },
+        {
+          file: "cdoaerialview.png",
+          caption: "CDO Aerial View",
+          category: "City",
+          h: 190,
+        },
+      ];
+
+      let activeFilter = "All";
+      let filteredData = [];
+      let lbIndex = 0;
+
+      function setFilter(cat, btn) {
+        activeFilter = cat;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGallery();
+      }
+
+      function renderGallery() {
+        const grid = document.getElementById("galleryGrid");
+        grid.innerHTML = "";
+        filteredData =
+          activeFilter === "All"
+            ? galleryData
+            : galleryData.filter((g) => g.category === activeFilter);
+
+        filteredData.forEach((g, i) => {
+          const item = document.createElement("div");
+          item.className = "gallery-item";
+          item.innerHTML = `
+            <img src="Images/${g.file}" alt="${g.caption}" loading="lazy"/>
+            <div class="gallery-caption">${g.caption}</div>
+          `;
+          item.addEventListener("click", () => openLightbox(i));
+          grid.appendChild(item);
+        });
+      }
+
+      function openLightbox(idx) {
+        lbIndex = idx;
+        const g = filteredData[idx];
+        document.getElementById("lbImg").src = `Images/${g.file}`;
+        document.getElementById("lbCaption").textContent = g.caption;
+        document.getElementById("lbCounter").textContent =
+          `${idx + 1} / ${filteredData.length}`;
+        document.getElementById("lightbox").classList.add("open");
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+
+      function lbNav(dir) {
+        lbIndex = (lbIndex + dir + filteredData.length) % filteredData.length;
+        openLightbox(lbIndex);
+      }
+
+      document
+        .getElementById("lightbox")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeLightbox();
+        });
+
+      document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("lightbox").classList.contains("open"))
+          return;
+        if (e.key === "ArrowRight") lbNav(1);
+        if (e.key === "ArrowLeft") lbNav(-1);
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      window.addEventListener("scroll", () => {
+        document.getElementById("scrollTop").style.display =
+          window.scrollY > 400 ? "block" : "none";
+      });
+
+      renderGallery();
+    </script>
+  </body>
+</html>
